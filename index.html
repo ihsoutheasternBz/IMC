@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de IMC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="container">
+    <header>
+      <div class="icon-header">⚖️</div>
+      <h1>Calculadora de IMC</h1>
+      <p class="subtitle">Índice de Massa Corporal</p>
+    </header>
+
+    <form class="form-card" id="imc-form">
+      <div class="input-group">
+        <label for="peso">Peso</label>
+        <div class="input-wrapper">
+          <input type="number" id="peso" placeholder="Ex: 70" min="1" max="500" step="0.1" required />
+          <span class="unit">kg</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="altura">Altura</label>
+        <div class="input-wrapper">
+          <input type="number" id="altura" placeholder="Ex: 1.75" min="0.5" max="3" step="0.01" required />
+          <span class="unit">m</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-calcular">
+        <span>Calcular IMC</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8zm15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L10.293 7.5H4.5z"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="result-card hidden" id="result-card">
+      <div class="result-top">
+        <p class="result-label">Seu IMC</p>
+        <p class="result-value" id="result-value">--</p>
+        <div class="result-badge" id="result-badge">--</div>
+      </div>
+
+      <div class="gauge-container">
+        <div class="gauge">
+          <div class="gauge-fill" id="gauge-fill"></div>
+          <div class="gauge-needle" id="gauge-needle"></div>
+          <div class="gauge-center"></div>
+        </div>
+        <div class="gauge-labels">
+          <span>Baixo</span>
+          <span>Normal</span>
+          <span>Sobrepeso</span>
+          <span>Obeso</span>
+        </div>
+      </div>
+
+      <p class="result-description" id="result-description"></p>
+
+      <button class="btn-recalcular" id="btn-recalcular">Recalcular</button>
+    </div>
+
+    <div class="table-card">
+      <h2>Tabela de Referência</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>IMC</th>
+              <th>Classificação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-abaixo"><td>Abaixo de 18,5</td><td><span class="tag tag-blue">Abaixo do peso</span></td></tr>
+            <tr class="row-normal"><td>18,5 – 24,9</td><td><span class="tag tag-green">Peso normal</span></td></tr>
+            <tr class="row-sobrepeso"><td>25,0 – 29,9</td><td><span class="tag tag-yellow">Sobrepeso</span></td></tr>
+            <tr class="row-obesidade1"><td>30,0 – 34,9</td><td><span class="tag tag-orange">Obesidade Grau I</span></td></tr>
+            <tr class="row-obesidade2"><td>35,0 – 39,9</td><td><span class="tag tag-red">Obesidade Grau II</span></td></tr>
+            <tr class="row-obesidade3"><td>Acima de 40</td><td><span class="tag tag-darkred">Obesidade Grau III</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
